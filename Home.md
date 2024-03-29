@@ -27,12 +27,6 @@
 <br/>
 
 * 개발자 섦명서 | 코드 설명 및 기타 사용 설명
-    * UI
-        * [카드 UI 추가 방법](https://github.com/MinePacu/BoothListManager_ForAndroid/wiki/%EA%B0%9C%EB%B0%9C%EC%9E%90-%EC%82%AC%EC%9A%A9-%EC%84%A4%EB%AA%85%EC%84%9C-%7C-%EC%B9%B4%EB%93%9C-UI-%EC%B6%94%EA%B0%80)
-        * TextField 사용법
-        * 로딩 창 만들기
-        * .....
-    * 로직
-        * 코루틴
-        * Python 연동
-        * BoothListManager 모듈에 대하여
+    * [`Fragment` 설명](https://github.com/MinePacu/BoothListManager_ForAndroid/wiki/%EA%B0%9C%EB%B0%9C%EC%9E%90-%EC%82%AC%EC%9A%A9-%EC%84%A4%EB%AA%85%EC%84%9C-%7C-Fragment-%EC%84%A4%EB%AA%85)
+    * [`SettingsPreference` 설명]
+    * 파이썬 모듈 `BoothListManagerModule에 대하여
