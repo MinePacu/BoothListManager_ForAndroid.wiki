@@ -204,3 +204,99 @@ fun getWorksheetTitle(view: View, isLoadedSheetInfo: Boolean)
 <td>함수 <code>getSheet()</code> 를 이용해 가져온 객체에서 타이틀을 가져와 UI에 반영합니다.</td>
 </tr>
 </table>
+<br/>
+
+### AddBoothFragment
+#### onCreateView
+
+<table>
+<tr>
+<td>코드</td>
+<td>        
+
+```kotlin
+val items = arrayOf("선입금", "통판")
+val adapter = ArrayAdapter(requireContext(), R.layout.list_sheettype, items)
+
+(binding.selectionSheet.editText as? AutoCompleteTextView)?.setAdapter(adapter)
+```
+</td>
+</tr>
+
+<tr>
+<td>설명</td>
+<td>시트 방식 <code>DropDown</code> 메뉴에 들어가는 요소를 정의한 후, <code>DropDown</code> 메뉴에 할당</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td>코드</td>
+<td>        
+
+```kotlin
+emptyTextButton.setOnClickListener {
+    binding.editBoothNumber.editText?.setText("")
+    binding.editBoothName.editText?.setText("")
+    binding.editGenre.editText?.setText("")
+    binding.editInfoLabel.editText?.setText("")
+    binding.editInfoLabel.editText?.setText("")
+    binding.editPreOrderDate.editText?.setText("")
+    binding.editPreOrderLabel.editText?.setText("")
+    binding.editPreOrderLink.editText?.setText("")
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>설명</td>
+<td>각 텍스트 필드를 비우는 기능을 버튼에 클릭하면 호출하는 로직으로 할당</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td>코드</td>
+<td>        
+
+```kotlin
+addboothButton.setOnClickListener{
+    val boothnumber = binding.editBoothNumber.editText?.text.toString()
+    val boothname = binding.editBoothName.editText?.text.toString()
+    val genre = binding.editGenre.editText?.text.toString()
+    val yoil = binding.YoilGroup.checkedRadioButtonId
+    val infolabel = binding.editInfoLabel.editText?.text.toString()
+    val infolink = binding.editInfoLink.editText?.text.toString()
+    val preorder_date = binding.editPreOrderDate.editText?.text.toString()
+    val preorder_label = binding.editPreOrderLabel.editText?.text.toString()
+    val preorder_link = binding.editPreOrderLink.editText?.text.toString()
+
+    var new_yoil  = ""
+    when {
+        yoil == binding.FesInSaturday.id -> new_yoil = "토"
+        yoil == binding.FesInSunday.id -> new_yoil = "일"
+        yoil == binding.FesInboth.id -> new_yoil = "토/일"
+    }
+
+    val boothInfo = BoothInfo(boothnumber, boothname, genre, new_yoil, 
+                              infolabel, infolink, preorder_date, preorder_label, preorder_link)
+
+    Log.d("Debug", "BoothInfo : " + boothInfo.toString())
+    customProgressPage?.show()
+
+    PythonClass.setVariable("sheetId", prefs.getString("sheetId", ""))
+    addboothViewModel.addBoothInfoToSheet(root, customProgressPage,boothInfo)
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>설명</td>
+<td>부스 추가 버튼에 기능을 할당하는 코드<br/>
+각 <code>TextField</code>에서 입력한 텍스트 받은 후, <code>BoothInfo</code> 객체를 만든 뒤에, <code>ViewModel</code>에 있는 <code>addBoothIntoSheet()</code> 함수를 호출한다.
+</td>
+</tr>
+</table>
+<br/>
