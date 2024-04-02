@@ -549,6 +549,8 @@ val prefListener =
 </td>
 </table>
 
+#### onResume, onPause
+
 <table>
 <tr><th style='text-align: center'>코드</th></tr>
 <tr>
