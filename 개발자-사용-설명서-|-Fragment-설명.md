@@ -466,3 +466,108 @@ binding.filledAddUpdateLogButton.setOnClickListener {
 ```
 </td>
 </table>
+<br/>
+
+### SettingsFragment
+#### onCreateView
+
+<table>
+<tr><th style='text-align: center'>코드</th></tr>
+<tr>
+<td>        
+
+```kotlin
+// 설정 xml 파일과 SettingsPreferenceFragment를 바탕으로 트랜젝션 시작
+parentFragmentManager.beginTransaction()
+            .replace(R.id.preferences_layout, SettingsPreferenceFragment())
+            .commit()
+```
+</td>
+</table>
+
+### SettingsPreferenceFragment
+#### onCreatePreferences
+
+<table>
+<tr><th style='text-align: center'>코드</th></tr>
+<tr>
+<td>        
+
+```kotlin
+override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+    setPreferencesFromResource(R.xml.preference, rootKey)
+
+    // rootKey 가 null 이면 각 Key 값에 해당하는 Preference 할당
+    if (rootKey == null) {
+        sheetIdPreference = findPreference("sheetId")
+
+        sheetNumberPreference = findPreference("sheetNumber")
+        sheetStartIndex = findPreference("sheetStartIndex")
+
+        updateSheetNumberPreference = findPreference("updateSheetNumber")
+        updateSheetNamePreference = findPreference("updateSheetName")
+        updateSheetStartIndexPreference = findPreference("updateSheetStartIndex")
+        updateLogType = findPreference("updateLogType")
+
+        mail_order_sheetNumber = findPreference("mail_order_sheet_Index")
+
+        update_mail_order_sheetIndex = findPreference("update_mail_order_sheetIndex")
+        update_mail_order_sheetStartIndex = findPreference("update_mail_order_SheetStartIndex")
+    }
+
+    prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+}
+```
+</td>
+</table>
+
+<table>
+<tr><th style='text-align: center'>코드</th></tr>
+<tr>
+<td>        
+
+```kotlin
+// Key 에 해당하는 값이 달라지면 호출하는 Listener를 정의 
+val prefListener =
+    SharedPreferences.OnSharedPreferenceChangeListener { sharedPreferences, key ->
+        when (key) {
+            "sheetId" -> {
+                // 설정할 값 불러오기
+                val sheetId_Set = prefs.getString("sheetId", "")
+                
+                // 파이썬 모듈에 저장
+                try {
+                        PythonClass.setVariable("sheetId", sheetId_Set)
+                } catch (e: PyException) {
+                    Result.Error(Exception(e.message))
+                }
+            }
+            .....
+        }
+    }
+```
+</td>
+</table>
+
+<table>
+<tr><th style='text-align: center'>코드</th></tr>
+<tr>
+<td>        
+
+```kotlin
+override fun onResume() {
+    super.onResume()
+
+    // 설정 값이 변경되는 것을 감시하는 Listener 등록
+    prefs.registerOnSharedPreferenceChangeListener(prefListener)
+}
+
+override fun onPause() {
+    super.onPause()
+    
+    // 설정 값이 변경되는 것을 감시하는 Listener 등록 해제
+    prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
+}
+```
+</td>
+</table>
