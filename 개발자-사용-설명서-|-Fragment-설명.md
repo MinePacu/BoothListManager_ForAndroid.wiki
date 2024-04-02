@@ -268,7 +268,6 @@ addboothButton.setOnClickListener{
     val yoil = binding.YoilGroup.checkedRadioButtonId
     val infolabel = binding.editInfoLabel.editText?.text.toString()
     val infolink = binding.editInfoLink.editText?.text.toString()
-    val preorder_date = binding.editPreOrderDate.editText?.text.toString()
     val preorder_label = binding.editPreOrderLabel.editText?.text.toString()
     val preorder_link = binding.editPreOrderLink.editText?.text.toString()
 
@@ -277,6 +276,12 @@ addboothButton.setOnClickListener{
         yoil == binding.FesInSaturday.id -> new_yoil = "토"
         yoil == binding.FesInSunday.id -> new_yoil = "일"
         yoil == binding.FesInboth.id -> new_yoil = "토/일"
+    }
+
+    var preorder_date = ""
+    when {
+        binding.editPreOrderClock.text.toString() != "" -> preorder_date = binding.editPreOrderDate.text.toString() + "//" + binding.editPreOrderClock.text.toString()
+        else -> preorder_date = binding.editPreOrderDate.text.toString()
     }
 
     val boothInfo = BoothInfo(boothnumber, boothname, genre, new_yoil, 
@@ -297,6 +302,90 @@ addboothButton.setOnClickListener{
 <td>부스 추가 버튼에 기능을 할당하는 코드<br/>
 각 <code>TextField</code>에서 입력한 텍스트 받은 후, <code>BoothInfo</code> 객체를 만든 뒤에, <code>ViewModel</code>에 있는 <code>addBoothIntoSheet()</code> 함수를 호출한다.
 </td>
+</tr>
+</table>
+<br/>
+<table>
+<tr>
+<td>코드</td>
+<td>        
+
+```kotlin
+binding.addPreorderdateButton.setOnClickListener {
+    val datepicker = MaterialDatePicker.Builder.datePicker()
+        .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
+        .setTitleText("마감 일자 선택")
+        .build()
+
+    datepicker.addOnPositiveButtonClickListener {
+        val sdf = SimpleDateFormat("M/d(EEE)", Locale.KOREA)
+        val date = sdf.format(it)
+
+        binding.editPreOrderDate.setText(date)
+    }
+
+    datepicker.show(parentFragmentManager, "Tag")
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>설명</td>
+<td>날짜 추가 버튼을 누르면 <code>DatePicker</code>를 출력하며 <code>확인</code> 버튼을 누르면 <code>editPreOrderDate</code>에 넣도록 하는 코드</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td>코드</td>
+<td>        
+
+```kotlin
+binding.addPreorderclockButton.setOnClickListener {
+    val timepicker = MaterialTimePicker.Builder().setTimeFormat(TimeFormat.CLOCK_24H)
+        .setHour(12).setMinute(0)
+        .setTitleText("마감 시간 선택")
+        .build()
+
+    timepicker.addOnPositiveButtonClickListener {
+        if (timepicker.minute != 0) {
+            binding.editPreOrderClock.setText(timepicker.hour.toString() + "시 " + timepicker.minute.toString() + "분")
+        } else {
+            binding.editPreOrderClock.setText(timepicker.hour.toString() + "시")
+        }
+    }
+
+    timepicker.show(parentFragmentManager, "Tag")
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>설명</td>
+<td>시간 추가 버튼을 누르면 <code>TimePicker</code>를 출력하며 <code>확인</code> 버튼을 누르면 <code>editPreOrderClock</code>에 넣도록 하는 코드</td>
+</tr>
+</table>
+
+#### textWatcher
+
+<table>
+<tr><th colspan=2 style='text-align: center'><code>textWatcher</code></th><tr>
+
+<tr>
+<td style='text-align: center'>정의</td>
+<td>
+
+```kotlin
+fun textWatcher()
+```
+</td>
+</tr>
+
+<tr>
+<td style='text-align: center'>설명</td>
+<td>UI 요소인 <code>editTextBoothName</code>, <code>editTextGenre</code>의 텍스트를 감시하는 함수</td>
 </tr>
 </table>
 <br/>
