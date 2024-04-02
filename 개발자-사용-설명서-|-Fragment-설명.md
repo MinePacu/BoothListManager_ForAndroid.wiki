@@ -45,72 +45,48 @@
 ### HomeFragment
 
 #### onCreateView
-
 <table>
+<tr><th style='text-align: center'>코드</th></tr>
 <tr>
-<td>코드</td>
 <td>        
 
 ```kotlin
-val textView_Something: TextView = binding.Something
-homeViewModel.text_Something.observe(viewLifecycleOwner) {
-    textView_Something.text = it
-}
-```
-</td>
-</tr>
-
-<tr>
-<td>설명</td>
-<td><code>ViewModel</code>에서 객체를 수정할 수 있도록 바인딩하는 코드</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td>코드</td>
-<td>        
-
-```kotlin
+// 파이썬 시작되지 않았으면
 if (!Python.isStarted()) {
+    // 파이썬 모듈 시작
     getContext()?.let { AndroidPlatform(it) }?.let { Python.start(it) }
 }
 ```
 </td>
-</tr>
-
-<tr>
-<td>설명</td>
-<td>파이썬 인스턴스가 시작되지 않은 경우, 파이썬 인스턴스를 활성화하는 코드</td>
-</tr>
 </table>
 
-
 <table>
+<tr><th style='text-align: center'>코드</th></tr>
 <tr>
-<td>코드</td>
 <td>        
 
 ```kotlin
+// homeViewModel에 있는 구굴 API 로그인 여부가 false이면
 if (homeViewModel.isLoginToGoogleAPI == false) {
+    // 다시 로드하기 버튼 비활성화
     binding.buttonReloadsheetInfo.isEnabled = false
+
+    // 구글 API에 로그인
     homeViewModel.loginToGoogleAPI(root, binding.buttonReloadsheetInfo, binding.buttonReloadworksheetInfo)
 }
 
+// 시트 로드 여부가 false이면
 if (homeViewModel.isLoadedSheetId == false) {
+    // 다시 로드하기 버튼을 비활성화
     binding.buttonReloadworksheetInfo.isEnabled = false
+
+    // 설정에 있는 시트 ID를 값을 이용하여 시트를 로드
     prefs.getString("sheetId", "")?.let {
         homeViewModel.getSheet(root, it, prefs.getString("sheetNumber", "")!!.toInt())
     }
 }
 ```
 </td>
-</tr>
-
-<tr>
-<td>설명</td>
-<td><code>ViewModel</code>의 로그인 및 시트 로드 여부 플래그가 <code>false</code>이면<br/><code>ViewModel</code>에 정의된 로그인 함수 및 시트 로드 함수를 호출함 </td>
-</tr>
 </table>
 <br/>
 
@@ -208,33 +184,29 @@ fun getWorksheetTitle(view: View, isLoadedSheetInfo: Boolean)
 
 ### AddBoothFragment
 #### onCreateView
-
 <table>
+<tr><th style='text-align: center'>코드</th></tr>
 <tr>
-<td>코드</td>
 <td>        
 
 ```kotlin
+// 리스트 및 textField에 넣기 위한 어댑터 정의
 val items = arrayOf("선입금", "통판")
 val adapter = ArrayAdapter(requireContext(), R.layout.list_sheettype, items)
 
+// textField에 어댑터 설정
 (binding.selectionSheet.editText as? AutoCompleteTextView)?.setAdapter(adapter)
 ```
 </td>
-</tr>
-
-<tr>
-<td>설명</td>
-<td>시트 방식 <code>DropDown</code> 메뉴에 들어가는 요소를 정의한 후, <code>DropDown</code> 메뉴에 할당</td>
-</tr>
 </table>
 
 <table>
+<tr><th style='text-align: center'>코드</th></tr>
 <tr>
-<td>코드</td>
 <td>        
 
 ```kotlin
+// 모든 텍스트 필드 비우기
 emptyTextButton.setOnClickListener {
     binding.editBoothNumber.editText?.setText("")
     binding.editBoothName.editText?.setText("")
@@ -247,21 +219,16 @@ emptyTextButton.setOnClickListener {
 }
 ```
 </td>
-</tr>
-
-<tr>
-<td>설명</td>
-<td>각 텍스트 필드를 비우는 기능을 버튼에 클릭하면 호출하는 로직으로 할당</td>
-</tr>
 </table>
 
 <table>
+<tr><th style='text-align: center'>코드</th></tr>
 <tr>
-<td>코드</td>
 <td>        
 
 ```kotlin
 addboothButton.setOnClickListener{
+    // 모든 텍스트 필드에서 텍스트 가져오기
     val boothnumber = binding.editBoothNumber.editText?.text.toString()
     val boothname = binding.editBoothName.editText?.text.toString()
     val genre = binding.editGenre.editText?.text.toString()
@@ -271,6 +238,7 @@ addboothButton.setOnClickListener{
     val preorder_label = binding.editPreOrderLabel.editText?.text.toString()
     val preorder_link = binding.editPreOrderLink.editText?.text.toString()
 
+    // 참가 요일은 Radio 버튼에서 선택된 것에 따라 텍스트 설정
     var new_yoil  = ""
     when {
         yoil == binding.FesInSaturday.id -> new_yoil = "토"
@@ -278,95 +246,92 @@ addboothButton.setOnClickListener{
         yoil == binding.FesInboth.id -> new_yoil = "토/일"
     }
 
+    // 마감 일자 및 시간은 DatePicker 및 TimePicker에서 선택한 값을 가져와 설정
     var preorder_date = ""
     when {
         binding.editPreOrderClock.text.toString() != "" -> preorder_date = binding.editPreOrderDate.text.toString() + "//" + binding.editPreOrderClock.text.toString()
         else -> preorder_date = binding.editPreOrderDate.text.toString()
     }
 
+    // 부스 정보 정의
     val boothInfo = BoothInfo(boothnumber, boothname, genre, new_yoil, 
                               infolabel, infolink, preorder_date, preorder_label, preorder_link)
 
     Log.d("Debug", "BoothInfo : " + boothInfo.toString())
+
+    // 로딩 창 호출
     customProgressPage?.show()
 
+    // 설정에 시트 ID 저장 및 부스 추가 함수 호출
     PythonClass.setVariable("sheetId", prefs.getString("sheetId", ""))
     addboothViewModel.addBoothInfoToSheet(root, customProgressPage,boothInfo)
 }
 ```
 </td>
-</tr>
-
-<tr>
-<td>설명</td>
-<td>부스 추가 버튼에 기능을 할당하는 코드<br/>
-각 <code>TextField</code>에서 입력한 텍스트 받은 후, <code>BoothInfo</code> 객체를 만든 뒤에, <code>ViewModel</code>에 있는 <code>addBoothIntoSheet()</code> 함수를 호출한다.
-</td>
-</tr>
 </table>
-<br/>
+
 <table>
+<tr><th style='text-align: center'>코드</th></tr>
 <tr>
-<td>코드</td>
 <td>        
 
 ```kotlin
 binding.addPreorderdateButton.setOnClickListener {
+    // 날짜 선택 창 정의 및 빌드
     val datepicker = MaterialDatePicker.Builder.datePicker()
         .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
         .setTitleText("마감 일자 선택")
         .build()
 
+    // 날짜 선택 후 확인 버튼을 누르면 호출할 로직 정의
     datepicker.addOnPositiveButtonClickListener {
+        // 날짜 형식 선택 및 저장
         val sdf = SimpleDateFormat("M/d(EEE)", Locale.KOREA)
         val date = sdf.format(it)
 
+        // 텍스트 필드에 출력
         binding.editPreOrderDate.setText(date)
     }
 
+    // 날짜 선택하는 창 출력
     datepicker.show(parentFragmentManager, "Tag")
 }
 ```
 </td>
-</tr>
-
-<tr>
-<td>설명</td>
-<td>날짜 추가 버튼을 누르면 <code>DatePicker</code>를 출력하며 <code>확인</code> 버튼을 누르면 <code>editPreOrderDate</code>에 넣도록 하는 코드</td>
-</tr>
 </table>
 
 <table>
+<tr><th style='text-align: center'>코드</th></tr>
 <tr>
-<td>코드</td>
 <td>        
 
 ```kotlin
 binding.addPreorderclockButton.setOnClickListener {
+    // 시간을 선택하는 창 정의 및 빌드
     val timepicker = MaterialTimePicker.Builder().setTimeFormat(TimeFormat.CLOCK_24H)
         .setHour(12).setMinute(0)
         .setTitleText("마감 시간 선택")
         .build()
 
+    // 시간을 선택한 후, 확인 버튼을 누르면 호출할 로직 정의
     timepicker.addOnPositiveButtonClickListener {
+        // 분 값이 0이 아니면
         if (timepicker.minute != 0) {
+            // 문자열에 분이라는 값을 붙이기
             binding.editPreOrderClock.setText(timepicker.hour.toString() + "시 " + timepicker.minute.toString() + "분")
         } else {
+            // 문자열에 `시`만 붙이기
             binding.editPreOrderClock.setText(timepicker.hour.toString() + "시")
         }
     }
 
+    // 시간을 선택하는 창 출력
     timepicker.show(parentFragmentManager, "Tag")
 }
 ```
 </td>
-</tr>
-
-<tr>
-<td>설명</td>
-<td>시간 추가 버튼을 누르면 <code>TimePicker</code>를 출력하며 <code>확인</code> 버튼을 누르면 <code>editPreOrderClock</code>에 넣도록 하는 코드</td>
-</tr>
 </table>
+<br/>
 
 #### textWatcher
 
@@ -389,3 +354,48 @@ fun textWatcher()
 </tr>
 </table>
 <br/>
+
+### HyperLinkGeneratorFragment
+
+#### onCreateView
+<table>
+<tr><th style='text-align: center'>코드</th></tr>
+<tr>
+<td>        
+
+```kotlin
+binding.filledCopyToClipBoardButton.setOnClickListener {
+    // 설정 로드
+    val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+    var copiedString = ""
+
+    // 시트 넘버, 부스 셀 넘버가 비어 있지 않으면
+    if ((binding.editLinkSheetnumber.text.toString() != "") &&
+        (binding.editLinkBoothCell.text.toString() != "")) {
+
+        // 시트 Id 및 시트 넘버 로드
+        val sheetId = prefs.getString("sheetId", "")
+        val sheetNumber = binding.editLinkSheetnumber.text.toString().toInt()
+
+        // gid 로드
+        customProgressPage?.show()
+        val job = hyperLinkGeneratorViewModel.getGid(root, requireContext(),
+            sheetId!!, sheetNumber, binding.editLinkBoothCell.text.toString(), binding.editLinklabel.text.toString())
+        if (job.isCompleted) {
+            customProgressPage?.hide()
+        }
+    }
+    // 링크 라벨이 비어있지 않으면 
+    else if (binding.editLinklabel.text.toString() != "") {
+        // 함수 문자열 정의 및 클립보드에 복사
+        copiedString =
+            "=HYPERLINK(\"" + binding.editLink.text.toString() + "\", \"" + binding.editLinklabel.text.toString() + "\")"
+        hyperLinkGeneratorViewModel.textCopyThenPost(requireContext(), copiedString)
+    } else {
+        Snackbar.make(root, "하이퍼링크 함수를 만들 수 없습니다. [시트 넘버, 시트 a1 값] 또는 링크 라벨이 빈 칸이 아니여야 합니다.", Snackbar.LENGTH_SHORT)
+            .show()
+    }
+}
+```
+</td>
+</table>
