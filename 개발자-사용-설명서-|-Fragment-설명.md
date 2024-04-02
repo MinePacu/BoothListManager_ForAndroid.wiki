@@ -399,3 +399,70 @@ binding.filledCopyToClipBoardButton.setOnClickListener {
 ```
 </td>
 </table>
+
+<table>
+<tr><th style='text-align: center'>코드</th></tr>
+<tr>
+<td>        
+
+```kotlin
+// 모든 텍스트 필드 비우기
+binding.EmptyTextFieldButton.setOnClickListener {
+    binding.editLinkSheetnumber.setText("")
+    binding.editLinkBoothCell.setText("")
+    binding.editLinklabel.setText("")
+    binding.editLink.setText("")
+}
+```
+</td>
+</table>
+
+<table>
+<tr><th style='text-align: center'>코드</th></tr>
+<tr>
+<td>        
+
+```kotlin
+// 업데이트 로그 수동 추가 버튼에 할당
+binding.filledAddUpdateLogButton.setOnClickListener {
+    // 로딩 창의 뒷 배경을 투명하게 변경
+    customProgressPage?.window?.setBackgroundDrawable(
+        ColorDrawable(Color.TRANSPARENT)
+    )
+
+    // 로딩 창 출력
+    customProgressPage?.show()
+
+    // 업데이트 로그 추가
+    hyperLinkGeneratorViewModel.addUpdateLog(
+        root, customProgressPage,
+        binding.editBoothnameUpdate.text.toString(), binding.editLinkUpdate.text.toString(), binding.editOffsetUpdate.text.toString().toInt())
+}
+```
+</td>
+</table>
+
+<table>
+<tr><th style='text-align: center'>코드</th></tr>
+<tr>
+<td>        
+
+```kotlin
+// 업데이트 로그 수동 추가 버튼에 할당
+binding.filledAddUpdateLogButton.setOnClickListener {
+    // 로딩 창의 뒷 배경을 투명하게 변경
+    customProgressPage?.window?.setBackgroundDrawable(
+        ColorDrawable(Color.TRANSPARENT)
+    )
+
+    // 로딩 창 출력
+    customProgressPage?.show()
+
+    // 업데이트 로그 추가
+    hyperLinkGeneratorViewModel.addUpdateLog(
+        root, customProgressPage,
+        binding.editBoothnameUpdate.text.toString(), binding.editLinkUpdate.text.toString(), binding.editOffsetUpdate.text.toString().toInt())
+}
+```
+</td>
+</table>
