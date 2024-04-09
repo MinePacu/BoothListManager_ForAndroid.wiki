@@ -26,7 +26,7 @@
 
 <br/>
 
-* 개발자 섦명서 | 코드 설명 및 기타 사용 설명
+* 개발자 설명서 | 코드 설명 및 기타 사용 설명
     * [`Fragment` 설명](https://github.com/MinePacu/BoothListManager_ForAndroid/wiki/%EA%B0%9C%EB%B0%9C%EC%9E%90-%EC%82%AC%EC%9A%A9-%EC%84%A4%EB%AA%85%EC%84%9C-%7C-Fragment-%EC%84%A4%EB%AA%85)
     * [`SettingsPreference` 설명]
-    * 파이썬 모듈 `BoothListManagerModule에 대하여
+    * [파이썬 모듈 `BoothListManagerModule` 설명]
