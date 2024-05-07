@@ -30,3 +30,4 @@
     * [`Fragment` 설명](https://github.com/MinePacu/BoothListManager_ForAndroid/wiki/%EA%B0%9C%EB%B0%9C%EC%9E%90-%EC%82%AC%EC%9A%A9-%EC%84%A4%EB%AA%85%EC%84%9C-%7C-Fragment-%EC%84%A4%EB%AA%85)
     * [`SettingsPreference` 설명]
     * [파이썬 모듈 `BoothListManagerModule` 설명]
+    * [참여 작가 추가를 위한 과정 설명]
